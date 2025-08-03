@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Text-to-Speech{% endblock %}
+
+{% block content %}
+<h2>Text to Speech (OpenTTS)</h2>
+<form action="/speak" method="post">
+    <label>Enter text:</label><br>
+    <textarea name="text" rows="4" cols="50" required></textarea><br><br>
+
+    <label>Select voice:</label><br>
+    <select name="voice">
+        {% for voice in voices %}
+        <option value="{{ voice }}">{{ voice }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <input type="submit" value="Generate Audio">
+</form>
+{% endblock %}
